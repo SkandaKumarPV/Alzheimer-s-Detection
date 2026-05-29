@@ -1,0 +1,30 @@
+{
+  "model_type": "3D CNN (plain conv blocks)",
+  "input_shape": [
+    96,
+    96,
+    96,
+    1
+  ],
+  "target_shape": [
+    96,
+    96,
+    96
+  ],
+  "gradcam_layer": "conv3d_last",
+  "threshold": 0.5,
+  "class_map": {
+    "0": "Non-Demented",
+    "1": "Demented"
+  },
+  "test_accuracy": 0.5098039215686274,
+  "test_roc_auc": 0.7352941176470589,
+  "fixes_applied": [
+    "Removed residual skip connections",
+    "Added 3D flip + brightness augmentation",
+    "Removed label_smoothing",
+    "Monitor val_loss not val_auc",
+    "WarmupCheckpoint (skip epoch 0-4)",
+    "ReduceLROnPlateau patience=8"
+  ]
+}
